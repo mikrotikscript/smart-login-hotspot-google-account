@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+client_secret*.json
+
+# Production data and backups
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.dump
+*.bak
+*.backup
+backup/
+backups/
+storage/
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Runtime and logs
+*.log
+logs/
+tmp/
+temp/
+.cache/
+
+# Build output
+/dist/
+/build/
+/.next/
+/coverage/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
