@@ -1,0 +1,187 @@
+<html>
+<head>
+<title>RIA BUSANA HOTSPOT - Status</title>
+<link rel="icon" type="image/x-icon" href="user.png">
+$(if refresh-timeout)
+<meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+$(endif)
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style type="text/css">
+<!--
+h2{
+	text-align:center;
+	color:#0050ac;
+	font-size:22px;
+}
+textarea,input,select {
+	box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+	background-color: #f26422;
+	border: 1px #BBBBBB solid;
+	padding: 10px 50px 10px 50px;
+	margin: 10px;
+	border-radius:5px;
+	font-size: 14px;
+	color: #fff;
+}
+
+.btn-logout {
+  background-color: #f26422;
+  border: none;
+  color: rgb(255, 255, 255);
+  padding: 5px 12px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 2px 2px;
+  cursor: pointer;
+}
+.th, td{
+border-width: 0px;
+}
+@media only screen and (max-width: 600px) {
+.tabula{
+box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+margin: 10px;
+padding: 10px;
+border-width: 0px;
+border-radius:5px;
+background-color: #fff;
+font-family: verdana;
+font-size: 11px;
+}
+}
+
+.tabula{
+ 
+box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+margin: 10px;
+padding: 10px;
+border-width: 0px;
+border-radius:5px;
+background-color: #fff;
+font-family: verdana;
+font-size: 11px;
+}
+
+body{ 
+	color: #0050ac;
+	background-position: center center;
+    background-image:url(wall.webp);
+	background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment:fixed;
+	font-size: 12px;
+	font-family: verdana;
+}
+
+a, a:link, a:visited, a:active { color: #AAAAAA; text-decoration: none; font-size: 12px; }
+a:hover { border-bottom: 1px dotted #c1c1c1; color: #AAAAAA; }
+img {border: none;}
+td { font-size: 12px; padding: 4px;}
+
+#wifi{
+	box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+width:100px;
+height:100px;
+border-radius:50%;
+margin:0 auto;
+position:relative;
+top:60px;
+background-image:url(user.png);
+background-repeat: no-repeat; background-position:center;
+background-color:#404040;
+z-index:2;
+    transition: 100ms all;
+}
+#wifi:hover{
+    transform: scale(1.1);
+    
+}
+
+-->
+</style>
+<script language="JavaScript">
+<!--
+$(if advert-pending == 'yes')
+    var popup = '';
+    function focusAdvert() {
+	if (window.focus) popup.focus();
+    }
+    function openAdvert() {
+	popup = open('$(link-advert)', 'hotspot_advert', '');
+	setTimeout("focusAdvert()", 1000);
+    }
+$(endif)
+    function openLogout() {
+	if (window.name != 'hotspot_status') return true;
+        open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+	window.close();
+	return false;
+    }
+//-->
+</script>
+</head>
+<h2>RIA BUSANA HOTSPOT</h2>
+<div id="wifi"></div>
+<body bottommargin="0" topmargin="0" leftmargin="0" rightmargin="0"
+$(if advert-pending == 'yes')
+	onLoad="openAdvert()"
+$(endif)
+>
+<table width="100%" height="100%">
+
+<tr>
+<td align="center" valign="middle">
+<form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+<table border="1" class="tabula">
+$(if login-by == 'trial')
+	<br><div style="text-align: center;">Welcome trial user!</div><br>
+$(elif login-by != 'mac')
+	<br><div style="text-align: center;"><b>$(username) telah terhubung.<b></div><br>
+$(endif)
+	<tr><td align="right">IP address:</td><td>$(ip)</td></tr>
+	<tr><td align="right">bytes up/down:</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+$(if session-time-left)
+	<tr><td align="right">connected / left:</td><td>$(uptime) / $(session-time-left)</td></tr>
+$(else)
+	<tr><td align="right">connected:</td><td>$(uptime)</td></tr>
+$(endif)
+$(if blocked == 'yes')
+	<tr><td align="right">status:</td><td><div style="color: #FF8080">
+<a href="$(link-advert)" target="hotspot_advert">advertisement</a> required</div></td>
+$(elif refresh-timeout)
+	<tr><td align="right">status refresh:</td><td>$(refresh-timeout)</td>
+$(endif)
+
+</table>
+$(if login-by-mac != 'yes')
+<br>
+<!-- user manager link. if user manager resides on other router, replace $(hostname) by its address
+<button onclick="document.location='http://$(hostname)/user?subs='; return false;">status</button>
+<!-- end of user manager link -->
+<input type="submit" class="btn-logout" value="Keluar">
+$(endif)
+</form>
+<br>
+<br>
+<form method="POST" action="password.html">  
+      <input type="submit" class="btn-logout" value="Ubah Password">
+     </form>
+<br>
+<a class="btn-logout" href="https://login.riaindahmandiri.com/hotspot/google/link?username=$(username)&amp;mac=$(mac)" style="padding:9px 14px;border-radius:6px">Hubungkan Gmail untuk Recovery</a>
+
+</td>
+</table>
+<script src="js/guest-api.js"></script>
+<script>
+if (window.RbGuestApi) {
+    RbGuestApi.flushPending();
+}
+</script>
+</body>
+</html>

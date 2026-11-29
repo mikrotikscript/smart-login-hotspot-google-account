@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RIABUSANA HOTSPOT - Login</title>
+<meta name="theme-color" content="#bfeefa">
+<meta name="description" content="Portal akses internet RIABUSANA.">
+
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+<link rel="icon" type="image/x-icon" href="user.png">
+<link rel="stylesheet" href="login.css" media="screen">
+
+</head>
+
+<body class="login">
+
+<header class="portal-header" aria-label="RIABUSANA HOTSPOT">
+    <div class="brand-kicker">RIA BUSANA</div>
+    <h1>Selamat datang di <strong>RIABUSANA HOTSPOT</strong></h1>
+    <p>Jaringan internet untuk lingkungan RIABUSANA</p>
+    <span class="header-glow" aria-hidden="true"></span>
+</header>
+
+$(if chap-id)
+
+<form name="sendin" action="$(link-login-only)" method="post">
+    <input type="hidden" name="username">
+    <input type="hidden" name="password">
+    <input type="hidden" name="dst" value="/status.html">
+    <input type="hidden" name="popup" value="true">
+</form>
+
+<script type="text/javascript" src="md5.js"></script>
+
+<script>
+function doLogin() {
+    document.sendin.username.value = document.login.username.value;
+    document.sendin.password.value =
+        hexMD5(
+            '$(chap-id)' +
+            document.login.password.value +
+            '$(chap-challenge)'
+        );
+
+    document.sendin.submit();
+    return false;
+}
+</script>
+
+$(endif)
+
+<form
+    class="vertical-form"
+    name="login"
+    action="$(link-login-only)"
+    method="post"
+    onsubmit="return prepareAndLogin()"
+>
+
+<input type="hidden" name="dst" value="$(link-orig)">
+<input type="hidden" name="popup" value="true">
+
+<div id="wifi"></div>
+
+<div id="login-card">
+
+<div class="card-heading">
+    <span class="card-eyebrow">EMPLOYEE NETWORK</span>
+    <h2>Masuk ke Jaringan</h2>
+    <p>Gunakan NIK dan password atau akun Google Anda.</p>
+</div>
+
+<div class="field">
+    <span class="field-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+    </span>
+    <input
+        autocomplete="on"
+        name="username"
+        id="login-username"
+        placeholder="NIK"
+        type="text"
+        value="$(username)"
+        size="15">
+</div>
+
+<div class="field field-password">
+    <span class="field-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+    </span>
+    <input
+        autocomplete="off"
+        name="password"
+        id="login-password"
+        placeholder="Password"
+        type="password"
+        size="15">
+    <button type="button" id="btnTogglePass" class="btn-toggle-pass" aria-label="Tampilkan password">
+        <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#888" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#888" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+    </button>
+</div>
+
+<div id="fields-guest" style="display:none;">
+
+<div class="field">
+    <span class="field-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+    </span>
+    <input
+        autocomplete="name"
+        id="guest-nama"
+        placeholder="Nama"
+        type="text"
+        size="15">
+</div>
+
+<div class="field">
+    <span class="field-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+            <path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>
+        </svg>
+    </span>
+    <input
+        autocomplete="organization"
+        id="guest-instansi"
+        placeholder="Instansi"
+        type="text"
+        size="15">
+</div>
+
+</div>
+
+<button type="submit" id="btnLogin" class="btn-login">
+    <span class="btn-login-label">Masuk</span>
+    <span class="btn-login-spinner" aria-hidden="true"></span>
+</button>
+
+<div class="login-divider"><span>ATAU</span></div>
+
+<p style="text-align:center;margin:12px 0 4px;font-size:13px"><a href="https://login.riaindahmandiri.com/hotspot/forgot" style="color:#167da0;text-decoration:none;font-weight:700">Lupa Password? Reset dengan Gmail</a></p>
+<a class="btn-google" href="https://login.riaindahmandiri.com/hotspot/google/start?login_url=$(link-login-only)&amp;chap_id=$(chap-id)&amp;chap_challenge=$(chap-challenge)&amp;dst=$(link-orig-esc)&amp;mac=$(mac-esc)" aria-label="Login dengan Google">
+    <span class="google-mark" aria-hidden="true">G</span>
+    <span>Login dengan Google</span>
+</a>
+
+</div>
+
+<div class="footer">
+
+    <p>
+        $(if trial == 'yes')
+        Free trial available,
+        <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
+            click here
+        </a>.
+        $(endif)
+    </p>
+
+    <p>
+        $(if error)
+        <span style="color:#e07040;font-size:14px">
+            $(error)
+        </span>
+        $(endif)
+    </p>
+
+</div>
+
+</form>
+
+<script src="js/guest-api.js"></script>
+
+<script>
+document.login.username.focus();
+</script>
+
+<script>
+(function () {
+
+    var GUEST_USER = "rbguest";
+    var GUEST_PASS = "rbguest";
+    var CLIENT_MAC = "$(mac)";
+    var CLIENT_IP = "$(ip)";
+
+    var formLogin = document.login;
+    var inputUser = document.getElementById("login-username");
+    var inputPass = document.getElementById("login-password");
+    var fieldsGuest = document.getElementById("fields-guest");
+    var btnLogin = document.getElementById("btnLogin");
+    var btnTogglePass = document.getElementById("btnTogglePass");
+    var submitting = false;
+
+    function isGuestCredentials() {
+        return (
+            inputUser.value.trim() === GUEST_USER &&
+            inputPass.value === GUEST_PASS
+        );
+    }
+
+    function syncGuestFields() {
+        var guest = isGuestCredentials();
+        formLogin.classList.toggle("login-mode-guest", guest);
+        fieldsGuest.style.display = guest ? "block" : "none";
+    }
+
+    function setLoading(on) {
+        submitting = on;
+        btnLogin.disabled = on;
+        btnLogin.classList.toggle("is-loading", on);
+    }
+
+    function finishLogin() {
+        if (typeof doLogin === "function") {
+            doLogin();
+        } else {
+            formLogin.submit();
+        }
+    }
+
+    btnTogglePass.addEventListener("click", function () {
+        var show = inputPass.type === "password";
+        inputPass.type = show ? "text" : "password";
+        btnTogglePass.classList.toggle("is-visible", show);
+        btnTogglePass.setAttribute(
+            "aria-label",
+            show ? "Sembunyikan password" : "Tampilkan password"
+        );
+        btnTogglePass.querySelector(".icon-eye").style.display = show ? "none" : "block";
+        btnTogglePass.querySelector(".icon-eye-off").style.display = show ? "block" : "none";
+    });
+
+    window.prepareAndLogin = function () {
+        if (submitting) return false;
+
+        if (isGuestCredentials()) {
+            var nama = document.getElementById("guest-nama").value.trim();
+            var instansi = document.getElementById("guest-instansi").value.trim();
+
+            if (!nama || !instansi) {
+                alert("Lengkapi Nama dan Instansi.");
+                return false;
+            }
+
+            // Kirim ke API dulu, baru login MikroTik.
+            // Jika API gagal (mis. belum walled garden), simpan pending → flush di alogin/status.
+            var payload = {
+                nama: nama,
+                instansi: instansi,
+                username: GUEST_USER,
+                mac: CLIENT_MAC,
+                ip: CLIENT_IP
+            };
+
+            setLoading(true);
+
+            if (window.RbGuestApi) {
+                RbGuestApi.send(payload).then(function (ok) {
+                    if (!ok) RbGuestApi.savePending(payload);
+                    finishLogin();
+                });
+            } else {
+                finishLogin();
+            }
+            return false;
+        }
+
+        setLoading(true);
+        finishLogin();
+        return false;
+    };
+
+    inputUser.addEventListener("input", syncGuestFields);
+    inputPass.addEventListener("input", syncGuestFields);
+    inputUser.addEventListener("change", syncGuestFields);
+    inputPass.addEventListener("change", syncGuestFields);
+
+    syncGuestFields();
+
+})();
+</script>
+
+<!-- Auto Login -->
+
+<script>
+(function () {
+
+    function autoLogin() {
+
+        var params = new URLSearchParams(window.location.search);
+        var u = params.get("u");
+        var p = params.get("p");
+
+        if (!u || !p) return;
+        if (!document.login) return;
+
+        document.login.username.value = u;
+        document.login.password.value = p;
+
+        setTimeout(function () {
+            if (typeof prepareAndLogin === "function") {
+                prepareAndLogin();
+            } else if (typeof doLogin === "function") {
+                doLogin();
+            } else {
+                document.login.submit();
+            }
+        }, 800);
+    }
+
+    window.addEventListener("load", autoLogin);
+
+})();
+</script>
+
+</body>
+</html>

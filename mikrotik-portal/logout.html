@@ -1,0 +1,156 @@
+<html>
+<head>
+<title>RIA BUSANA HOTSPOT - Logout</title>
+
+<link rel="icon" type="image/x-icon" href="user.png">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style type="text/css">
+<!--
+h2{
+	text-align:center;
+	color:#0050ac;
+	font-size:22px;
+	margin-top:30px
+}
+textarea,input,select {
+	box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+	background-color: #f26422;
+	border: 1px #BBBBBB solid;
+	padding: 10px 50px 10px 50px;
+	margin: 10px;
+	border-radius:5px;
+	font-size: 14px;
+	color: #fff;
+}
+
+.tabula{
+ 
+box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+margin: 20px;
+padding: 50px;
+border-width: 0px;
+border-radius:5px;
+background-color: #fff;
+font-family: verdana;
+font-size: 11px;
+}
+.th, td{
+border-width: 0px;
+}
+
+@media only screen and (max-width: 480px) {
+.tabula{
+box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+margin: 20px;
+padding: 10px;
+border-width: 0px;
+border-radius:5px;
+background-color: #fff;
+font-family: verdana;
+font-size: 11px;
+}
+}
+
+@media only screen and (max-width: 600px) {
+.tabula{
+box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+margin: 10px;
+padding: 10px;
+border-width: 0px;
+border-radius:5px;
+background-color: #fff;
+font-family: verdana;
+font-size: 11px;
+}
+}
+
+.btn-login {
+  background-color: #f26422;
+  border: none;
+  color: rgb(255, 255, 255);
+  padding: 5px 12px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 2px 2px;
+  cursor: pointer;
+}
+body{ 
+	color: #0050ac;
+	font-size: 12px;
+	font-family: verdana;
+	background-position: center center;
+    background-image:url(wall.webp);
+	background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment:fixed;
+}
+
+a, a:link, a:visited, a:active { color: #AAAAAA; text-decoration: none; font-size: 12px; }
+a:hover { border-bottom: 1px dotted #c1c1c1; color: #AAAAAA; }
+img {border: none;}
+
+#wifi{
+	box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+width:100px;
+height:100px;
+border-radius:50%;
+margin:0 auto;
+position:relative;
+top:60px;
+background-image:url(user.png);
+background-repeat: no-repeat; background-position:center;
+background-color:#404040;
+z-index:2;
+    transition: 100ms all;
+}
+#wifi:hover{
+    transform: scale(1.1);
+    
+}
+
+-->
+</style>
+</head>
+
+<body>
+<h2>RIA BUSANA HOTSPOT</h2>
+<div id="wifi"></div>
+<script language="JavaScript">
+<!--
+    function openLogin() {
+	if (window.name != 'hotspot_logout') return true;
+	open('$(link-login)', '_blank', '');
+	window.close();
+	return false;
+    }
+//-->
+</script>
+
+<table width="100%" height="100%">
+
+<tr>
+<td align="center" valign="middle">
+<b>ANDA TELAH KELUAR DARI JARINGAN</b> <br><br>
+<table class="tabula" border="1">  
+<tr><td align="right">user name</td><td>$(username)</td></tr>
+<tr><td align="right">IP address</td><td>$(ip)</td></tr>
+<tr><td align="right">MAC address</td><td>$(mac)</td></tr>
+<tr><td align="right">session time</td><td>$(uptime)</td></tr>
+$(if session-time-left)
+<tr><td align="right">time left</td><td>$(session-time-left)</td></tr>
+$(endif)
+<tr><td align="right">bytes up/down:</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+</table>
+<br>
+<form action="$(link-login)" name="login" onSubmit="return openLogin()">
+<input type="submit" class="btn-login"  value="Masuk">
+</form>
+</td>
+</table>
+</body>
+</html>
