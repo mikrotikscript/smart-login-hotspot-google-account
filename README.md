@@ -21,14 +21,14 @@ Project RIABUSANA HOTSPOT untuk mengembangkan pengalaman login hotspot yang lebi
 | Komponen | Nilai / status |
 |---|---|
 | Application host | Ubuntu LXC |
-| Application IP | 192.168.5.40 |
+| Application IP | 192.168.88.40 |
 | Web server | Nginx 1.24.0 |
 | PHP | PHP 8.3 / PHP-FPM |
 | Google SDK | google/apiclient 2.20.1 |
 | Database | SQLite via PDO |
-| MikroTik API host | 192.168.5.250 |
-| MikroTik API port | 17778 |
-| Hotspot gateway | 172.16.0.1/22 |
+| MikroTik API host | 192.168.88.250 |
+| MikroTik API port | 8728 |
+| Hotspot gateway | 172.16.0.1/21 |
 | Domain konfigurasi | login.riaindahmandiri.com |
 
 Lihat WI untuk detail konfigurasi, folder kerja, rute aplikasi, status pengujian, dan daftar pekerjaan berikutnya.
